@@ -9,17 +9,17 @@
   - **Could Have :** souhaitable, si le temps le permet.
   - **Won't Have :** non prévu dans la version actuelle.
 
-## **2. Application au projet : Plateforme de logement étudiant**
+## **2. Application au projet : Streamix**
 
-### **Epic : Recherche et gestion des annonces de logements**
+### **Epic : Découverte et consultation du catalogue de films**
 
-**Objectif :** faciliter la recherche de logements pour les étudiants et permettre aux propriétaires ou agences de publier leurs annonces.
+**Objectif :** permettre aux visiteurs de découvrir, rechercher et consulter facilement les informations des films disponibles dans Streamix.
 
-| ID   | User Story                                                                                                                      | Story Points | MoSCoW      |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- |
-| US01 | En tant qu'étudiant, je veux consulter et filtrer les annonces selon la ville et mon budget afin de trouver un logement adapté. | 5            | Must Have   |
-| US02 | En tant qu'étudiant, je veux consulter les détails d'un logement afin de connaître ses caractéristiques et son prix.            | 3            | Must Have   |
-| US03 | En tant qu'étudiant, je veux contacter le propriétaire ou l'agence afin d'obtenir plus d'informations sur un logement.          | 5            | Should Have |
-| US04 | En tant que propriétaire ou agence, je veux publier une annonce afin de proposer un logement aux étudiants.                     | 5            | Must Have   |
+| ID | User Story | Story Points | MoSCoW |
+|---|---|---:|---|
+| US01 | En tant que visiteur, je veux consulter le catalogue afin de découvrir les films disponibles. | 3 | Must Have |
+| US02 | En tant que visiteur, je veux rechercher un film par son titre afin de le retrouver rapidement. | 3 | Must Have |
+| US03 | En tant que visiteur, je veux filtrer les films par genre afin de découvrir les films d'une catégorie qui m'intéresse. | 2 | Should Have |
+| US04 | En tant que visiteur, je veux consulter la fiche d'un film afin de connaître ses informations. | 3 | Must Have |
 
-**Total estimé : 18 Story Points.**
+**Total estimé : 11 Story Points.**

@@ -5,16 +5,16 @@
 
 **Différence :** la Review concerne le produit, tandis que la Retrospective concerne le fonctionnement de l'équipe.
 
-## **2. Application au projet : Plateforme de logement étudiant**
+## **2. Application au projet : Streamix**
 
 ### **A. Exemple de démonstration Sprint Review**
 
-Présenter une première version de la plateforme permettant à un étudiant de consulter les annonces de logements à Tanger, avec le prix, la localisation et la description de chaque logement.
+Présenter une première version de Streamix permettant aux visiteurs de consulter le catalogue des films avec leurs titres, réalisateurs et genres.
 
-**Retour attendu :** les utilisateurs proposent d'ajouter un filtre par budget pour faciliter la recherche.
+**Retour attendu :** les utilisateurs proposent d'ajouter une recherche par titre pour retrouver plus rapidement un film.
 
 ### **B. Action d'amélioration Sprint Retrospective**
 
-**Problème constaté :** certaines tâches ont pris plus de temps que prévu à cause d'un manque de communication.
+**Problème constaté :** des difficultés sont apparues lors de l'intégration entre le frontend JavaScript et le backend PHP.
 
-**Action d'amélioration :** mieux découper les User Stories en petites tâches avec des critères d'acceptation clairs afin de faciliter leur réalisation et éviter les retards pendant le Sprint.
+**Action d'amélioration :** définir clairement le format des données JSON échangées entre le frontend et le backend avant le développement afin de faciliter l'intégration et éviter les erreurs.

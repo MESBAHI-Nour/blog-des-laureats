@@ -5,19 +5,18 @@
 - **Sprint Backlog :** ensemble des User Stories sélectionnées et des tâches à réaliser pendant le Sprint.
 - **Kanban :** tableau visuel permettant de suivre l'avancement des tâches : À faire, En cours, Terminé.
 
-## **2. Application au projet : Plateforme de logement étudiant**
+## **2. Application au projet : Streamix**
 
 ### **A. Sprint Goal**
 
-Permettre aux étudiants de consulter les annonces de logements disponibles à Tanger et de découvrir leurs informations principales.
+Permettre aux visiteurs de consulter le catalogue des films disponibles sur Streamix et de découvrir leurs informations principales, notamment le titre, le réalisateur et le genre.
 
 ### **B. Sprint Backlog — 3 tâches découpées**
 
-| Tâche                                 | Description                                                                             | Statut  |
-| ------------------------------------- | --------------------------------------------------------------------------------------- | ------- |
-| T1 — Conception de la base de données | Créer les tables Logements, Utilisateurs et les relations nécessaires.                  | À faire |
-| T2 — Développement Backend            | Créer une API permettant de récupérer et afficher les annonces de logements.            | À faire |
-| T3 — Développement Frontend           | Créer une interface affichant les annonces avec leur prix, localisation et description. | À faire |
+| Tâche | Description | Statut |
+|---|---|---|
+| T1 — Conception de la structure des données | Créer les structures JSON pour gérer les films, les réalisateurs et les genres. | À faire |
+| T2 — Développement Backend | Créer les fonctionnalités PHP permettant de récupérer les films depuis les données JSON. | À faire |
+| T3 — Développement Frontend | Créer une interface HTML, JavaScript et Tailwind CSS pour afficher le catalogue des films. | À faire |
 
-
-**Résultat attendu :** à la fin du Sprint, un étudiant peut consulter les annonces de logements disponibles sur la plateforme.
+**Résultat attendu :** à la fin du Sprint, un visiteur peut consulter le catalogue des films de Streamix avec leurs informations principales.
