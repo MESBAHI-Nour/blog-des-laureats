@@ -15,3 +15,9 @@ Voici les outils utilisés dans le projet **Blog des Lauréats** et leurs rôles
 - **PHPUnit :** L'outil de tests automatiques. Il permet de vérifier le bon fonctionnement des fonctionnalités et de détecter les erreurs lors des modifications du code.
 
 - **Git :** L'outil de gestion de versions. Il permet de sauvegarder l'historique du code, de suivre les modifications et de travailler proprement avec des branches.
+
+- **Kotlin :** Le langage de programmation utilisé pour développer les fonctionnalités et les interfaces des applications mobiles natives.
+
+- **Android :** La plateforme mobile cible du développement. Elle fournit l'environnement et les outils nécessaires pour créer et exécuter les applications sur les appareils Android.
+
+- **PHP natif :** Le langage utilisé pour développer des fonctionnalités côté serveur sans framework, en gérant directement les traitements Backend et les échanges avec la base de données.
