@@ -1,4 +1,4 @@
-# Découvrir le Design Thinking — Streamix
+# Découvrir le Design Thinking
 
 ## 1. Les 5 étapes du Design Thinking
 
