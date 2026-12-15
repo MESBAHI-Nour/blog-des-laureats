@@ -8,7 +8,7 @@ Ces trois personas représentent les principaux utilisateurs du Blog des Lauréa
 
 | Rubrique | Description |
 |---|---|
-| **Identité** | Youssef, 21 ans, apprenant en 2e année de Développement Web. Il prépare son premier stage et son entretien technique. |
+| **Identité** | Youssef, 21 ans, apprenant en Développement Web. Il prépare son premier stage et son entretien technique. |
 | **Profil quotidien** | Il suit sa formation, réalise des exercices et des projets, puis cherche des conseils complémentaires sur Google et YouTube. Il consulte souvent les contenus depuis son smartphone, notamment pendant ses déplacements. |
 | **Objectifs et motivations** | Comprendre le déroulement d'un entretien et d'un test technique ; se préparer à son premier stage ; trouver des conseils adaptés au marché local ; apprendre à partir des expériences des anciens lauréats. |
 | **Frustrations (Pains)** | Les tutoriels sont parfois trop généraux ; les conseils locaux sont dispersés et difficiles à retrouver ; il manque de repères concrets et craint de ne pas être suffisamment préparé. |
