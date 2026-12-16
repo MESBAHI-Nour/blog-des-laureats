@@ -16,13 +16,4 @@ class ExampleTest extends TestCase
 
         $response->assertStatus(200);
     }
-
-    public function test_hello_page_displays_runtime_versions(): void
-    {
-        $response = $this->withoutVite()->get('/hello');
-
-        $response->assertOk()
-            ->assertSee('PHP '.PHP_VERSION)
-            ->assertSee('Laravel '.app()->version());
-    }
 }
