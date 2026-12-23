@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\ArticleService;
+use Illuminate\Contracts\View\View;
+
+class ArticleController extends Controller
+{
+    public function __construct(
+        private readonly ArticleService $articleService
+    ) {
+    }
+
+    public function show(int $id): View
+    {
+        $article = $this->articleService->getPublishedArticleOrFail($id);
+
+        return view('articles.show', compact('article'));
+    }
+}
