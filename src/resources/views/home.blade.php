@@ -12,5 +12,8 @@
     @empty
         <p>Aucun article disponible pour le moment.</p>
     @endforelse
+    <div class="mt-8">
+        {{ $articles->links() }}
+    </div>
 </section>
 @endsection

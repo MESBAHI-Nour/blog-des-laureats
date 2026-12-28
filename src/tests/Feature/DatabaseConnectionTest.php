@@ -11,6 +11,6 @@ class DatabaseConnectionTest extends TestCase
     {
         $result = DB::selectOne('SELECT DATABASE() AS db');
 
-        $this->assertSame('blog_laureats_test', $result->db);
+        $this->assertSame('blog_laureats_s1_test', $result->db);
     }
 }

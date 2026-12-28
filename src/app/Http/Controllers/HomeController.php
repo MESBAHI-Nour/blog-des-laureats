@@ -14,7 +14,7 @@ class HomeController extends Controller
 
     public function index(): View
     {
-        $articles = $this->articleService->listPublishedArticles();
+        $articles = $this->articleService->listPublishedArticles(9);
 
         return view('home', compact('articles'));
     }

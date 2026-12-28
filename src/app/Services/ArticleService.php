@@ -3,17 +3,17 @@
 namespace App\Services;
 
 use App\Models\Article;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ArticleService
 {
-    public function listPublishedArticles(): Collection
+    public function listPublishedArticles(int $perPage = 9): LengthAwarePaginator
     {
         return Article::query()
             ->published()
             ->latest('published_at')
-            ->get();
+            ->paginate($perPage);
     }
 
     public function getPublishedArticleOrFail(int $id): Article
