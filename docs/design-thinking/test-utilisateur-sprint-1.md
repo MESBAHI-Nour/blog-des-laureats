@@ -5,7 +5,7 @@
 - **Projet :** Blog des Lauréats
 - **Incrément évalué :** Sprint 1 — consultation publique des articles
 - **Parcours concernés :** page d’accueil (`/`), page de détail (`/articles/{id}`) et page d’erreur `404`
-- **Date du test :** 28 décembre 2026
+- **Date du test :** 29 décembre 2026
 - **Documents de référence :** [Planification du Sprint 1](../../sprints/sprint-1.md) et [Personas de l’itération 1](../analyse/personas-iteration-1.md)
 
 ### Participants
@@ -16,43 +16,53 @@
 
 ## 2. Scénarios évalués
 
-### Scénario 1 — Consulter les articles publiés
+### Scénario 1 — Présentation de la page d'accueil
 
-L’utilisateur ouvre la page d’accueil et parcourt les cinq articles publiés. Il vérifie que seuls les articles accessibles au public sont affichés et qu’aucun brouillon n’apparaît dans la liste.
+L'équipe présente la page d'accueil développée aux utilisateurs afin de leur permettre de découvrir l'incrément du Sprint 1.
+
+Dès la présentation, les utilisateurs constatent que l'interface réalisée ne correspond pas à la maquette validée lors du Sprint 0. Ils expriment leur déception concernant l'expérience utilisateur et la présentation visuelle de la page.
+
+En raison de cet écart important, les utilisateurs refusent de poursuivre la consultation de l'incrément et demandent une correction de l'interface avant une nouvelle présentation.
 
 ### Scénario 2 — Lire un article dans son intégralité
 
-L’utilisateur sélectionne un article depuis la page d’accueil. Il consulte son titre, son auteur, sa date de publication et son contenu complet, puis utilise le lien de retour pour revenir à l’accueil. Le temps de lecture estimé est également observé lorsqu’il est disponible ; cet élément relève de l’évolution prévue par **US-10** et ne constitue pas un critère d’acceptation de **US-01**.
+**Statut : Non évalué par les utilisateurs.**
+
+Bien que la fonctionnalité de consultation des articles soit opérationnelle selon les vérifications techniques de l'équipe, ce scénario n'a pas pu être évalué avec les utilisateurs en raison du rejet initial de l'interface.
 
 ### Scénario 3 — Consulter une page inexistante ou non accessible
 
-L’utilisateur tente d’accéder à un article inexistant (par exemple `/articles/999`) ou à un brouillon. Il vérifie que l’application retourne une réponse `404` et que le message affiché lui permet de comprendre la situation et de revenir à l’accueil.
+**Statut : Non évalué par les utilisateurs.**
+
+Le fonctionnement de la réponse `404` a fait l'objet de vérifications techniques, mais le scénario n'a pas été présenté ni validé par les utilisateurs.
 
 ## 3. Synthèse des retours utilisateurs
 
-### Points appréciés (+)
-
-- La lecture est jugée agréable sur mobile (largeur d’écran de 375 px) comme sur ordinateur.
-- La présentation des informations de l’article facilite sa consultation.
-- Le lien de retour vers la page d’accueil rend la navigation plus simple.
-- La page `404`, rédigée en français et accompagnée d’un bouton de retour, aide l’utilisateur à reprendre sa navigation.
-- Lorsque le temps de lecture estimé est affiché, cette indication est considérée comme utile.
-
 ### Difficultés et points à améliorer (-)
 
-- En l’absence de filtre ou de recherche, retrouver un sujet précis devient plus difficile lorsque le nombre d’articles augmente.
-- L’absence d’indication de catégorie rend le classement des articles moins évident.
+- **Non-conformité de la page d'accueil :** l'interface développée ne correspond pas à la maquette présentée et validée lors du Sprint 0.
+- **Expérience utilisateur insatisfaisante :** la disposition des éléments et la présentation visuelle ne répondent pas aux attentes des utilisateurs.
+- **Qualité de l'interface :** les choix graphiques et l'organisation visuelle doivent être revus afin de proposer une expérience cohérente avec la conception initiale.
+- **Manque de fidélité à la maquette :** les utilisateurs estiment que le résultat présenté ne correspond pas à ce qui avait été convenu pendant la phase de conception.
 
 ### Questions soulevées (?)
 
-- Comment retrouver rapidement les articles portant sur un thème précis, comme Laravel, la carrière ou les entretiens ?
-- Selon quels critères les articles récents seront-ils mis en avant sur la page d’accueil ?
+- Pourquoi l'interface développée est-elle différente de la maquette validée ?
+- Comment garantir une meilleure correspondance entre la conception UX/UI et le développement ?
+- Quelles corrections doivent être apportées avant de présenter à nouveau l'incrément ?
 
-### Idées et décisions (!) 
+### Idées et décisions (!)
 
-- Étudier la mise en avant des trois articles les plus récents dans le cadre de **US-02**.
-- Donner une priorité élevée au filtrage par catégorie prévu dans **US-03**.
-- Reporter ces besoins dans le backlog afin de les prendre en compte lors de la préparation du Sprint 2.
+- Reprendre la page d'accueil en respectant la maquette validée lors du Sprint 0.
+- Revoir l'organisation des composants, les espacements, les couleurs, la typographie et la disposition des éléments.
+- Effectuer une comparaison systématique entre la maquette et l'interface développée.
+- Ajouter une vérification UX/UI dans les critères de contrôle avant chaque présentation d'incrément.
+- Organiser une nouvelle séance de test utilisateur après les corrections.
+- Reporter les corrections nécessaires dans le backlog et adapter la planification du Sprint 2 si nécessaire.
 
-## 4. Verdict du Test
-- **Statut :** **Validé par les utilisateurs** (`US-01` conforme aux attentes de lecture publique).
+## 4. Verdict du test
+
+- **Statut : REJETÉ par les utilisateurs.**
+- **Fonctionnalités :** les fonctionnalités principales sont opérationnelles selon les vérifications techniques réalisées par l'équipe.
+- **UX/UI :** non conforme aux attentes des utilisateurs et à la maquette validée lors du Sprint 0.
+- **Acceptation utilisateur :** refus de poursuivre l'évaluation de l'incrément en raison de l'insatisfaction concernant l'interface.
