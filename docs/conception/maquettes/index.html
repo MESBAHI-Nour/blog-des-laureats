@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Maquette interactive de la page d'accueil du Blog des Lauréats.">
+  <title>Blog des Lauréats — Partager pour progresser</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    .focus-ring:focus-visible { outline: 3px solid rgba(99, 102, 241, .45); outline-offset: 3px; }
+    .modal-open { overflow: hidden; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <!-- HEADER / NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex min-h-20 items-center justify-between gap-4">
+        <a href="#accueil" class="focus-ring inline-flex shrink-0 items-center gap-3 rounded-lg" aria-label="Blog des Lauréats, accueil">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-sm font-extrabold text-white shadow-sm">BL</span>
+          <span class="leading-tight">
+            <span class="block text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">Blog des Lauréats</span>
+            <span class="hidden text-xs text-slate-500 sm:block">Les expériences qui font avancer</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
+          <a href="#accueil" class="focus-ring rounded text-sm font-semibold text-slate-700 hover:text-indigo-700">Accueil</a>
+          <a href="#articles" class="focus-ring rounded text-sm font-semibold text-slate-700 hover:text-indigo-700">Articles</a>
+          <a href="#apropos" class="focus-ring rounded text-sm font-semibold text-slate-700 hover:text-indigo-700">À propos</a>
+        </nav>
+
+        <div class="hidden items-center gap-3 lg:flex">
+          <label class="relative block w-56 xl:w-64">
+            <span class="sr-only">Rechercher un article</span>
+            <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+            <input id="desktop-search" type="search" placeholder="Rechercher un article..." class="focus-ring w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100">
+          </label>
+          <a href="/login" class="focus-ring inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">Espace Lauréat</a>
+        </div>
+
+        <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-navigation" class="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 md:hidden">
+          <span class="sr-only">Ouvrir ou fermer le menu</span>
+          <svg id="menu-open-icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          <svg id="menu-close-icon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+
+      <!-- Recherche sur mobile -->
+      <div class="pb-3 lg:hidden">
+        <label class="relative block">
+          <span class="sr-only">Rechercher un article</span>
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="mobile-search" type="search" placeholder="Rechercher un article..." class="focus-ring w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100">
+        </label>
+      </div>
+
+      <div id="mobile-navigation" class="hidden border-t border-slate-100 py-4 md:hidden">
+        <nav class="flex flex-col gap-1" aria-label="Navigation mobile">
+          <a data-mobile-nav-link href="#accueil" class="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">Accueil</a>
+          <a data-mobile-nav-link href="#articles" class="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">Articles</a>
+          <a data-mobile-nav-link href="#apropos" class="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">À propos</a>
+          <a href="/login" class="mt-2 inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700">Espace Lauréat</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="accueil" class="relative isolate overflow-hidden bg-indigo-50">
+      <div class="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-indigo-200/50 blur-3xl"></div>
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[1.15fr_.85fr] lg:px-8">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-indigo-700">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span> Solicode Tanger
+          </span>
+          <h1 class="mt-6 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">Les expériences partagées font <span class="text-indigo-600">progresser</span> toute une communauté.</h1>
+          <p class="mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">Découvrez les conseils, les parcours et les retours d'expérience des lauréats pour mieux préparer vos projets, vos entretiens et votre avenir professionnel.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#articles" class="focus-ring inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700">
+              Explorer les articles
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a href="#apropos" class="focus-ring inline-flex items-center justify-center rounded-lg border border-indigo-200 bg-white px-5 py-3.5 text-sm font-bold text-indigo-700 transition hover:bg-indigo-100">Découvrir le projet</a>
+          </div>
+          <p class="mt-4 text-xs text-slate-500">Une plateforme pour apprendre, transmettre et valoriser les parcours.</p>
+        </div>
+
+        <div class="rounded-3xl border border-indigo-100 bg-white p-6 shadow-xl shadow-indigo-900/5 sm:p-8">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-semibold text-slate-500">Une communauté qui partage</p>
+              <p class="mt-1 text-xl font-extrabold text-slate-900">Les objectifs du projet</p>
+            </div>
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"></path></svg>
+            </div>
+          </div>
+          <div class="mt-7 grid grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-slate-50 p-5"><p class="text-3xl font-extrabold tracking-tight text-indigo-600">30<span class="text-xl">+</span></p><p class="mt-1 text-sm font-medium text-slate-600">Lauréats contributeurs</p></div>
+            <div class="rounded-2xl bg-slate-50 p-5"><p class="text-3xl font-extrabold tracking-tight text-indigo-600">50<span class="text-xl">+</span></p><p class="mt-1 text-sm font-medium text-slate-600">Articles à publier</p></div>
+          </div>
+          <div class="mt-5 rounded-2xl border border-emerald-100 bg-emerald-50 p-4">
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg></span>
+              <div><p class="text-sm font-bold text-emerald-900">Des conseils issus du terrain</p><p class="mt-1 text-sm leading-6 text-emerald-800">Des expériences concrètes, relues et organisées pour rester faciles à retrouver.</p></div>
+            </div>
+          </div>
+          <p class="mt-3 text-right text-xs text-slate-400">Objectifs prévisionnels du projet</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTICLES / FILTERS -->
+    <section id="articles" class="scroll-mt-28 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">Le blog</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 md:text-4xl">À lire et à découvrir</h2>
+          <p class="mt-3 max-w-2xl text-base leading-7 text-slate-600">Des ressources pratiques pour apprendre grâce aux expériences de celles et ceux qui sont déjà passés par là.</p>
+        </div>
+        <p id="result-count" class="text-sm font-medium text-slate-500" aria-live="polite">0 article trouvé</p>
+      </div>
+
+      <div class="mt-8">
+        <div id="category-filters" class="flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filtrer les articles par catégorie">
+          <!-- Les filtres sont ajoutés avec JavaScript natif. -->
+        </div>
+      </div>
+
+      <div id="article-grid" class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+        <!-- Les cartes sont ajoutées avec JavaScript natif. -->
+      </div>
+
+      <div id="empty-state" class="mt-7 hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-500"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5M8 10.5h5"></path></svg></div>
+        <h3 class="mt-5 text-lg font-bold text-slate-900">Aucun article trouvé</h3>
+        <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">Aucun article ne correspond à cette recherche ou à cette catégorie pour le moment.</p>
+        <button id="reset-filters" type="button" class="focus-ring mt-5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Réinitialiser les filtres</button>
+      </div>
+
+      <nav id="pagination" class="mt-10 hidden flex-wrap items-center justify-center gap-2" aria-label="Pagination des articles"></nav>
+    </section>
+
+    <!-- A PROPOS -->
+    <section id="apropos" class="border-y border-slate-200 bg-white">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-[.8fr_1.2fr] md:items-center">
+          <div><p class="text-sm font-bold uppercase tracking-widest text-indigo-600">À propos</p><h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">L'expérience d'un parcours peut éclairer le suivant.</h2></div>
+          <p class="text-base leading-8 text-slate-600">Le Blog des Lauréats est un espace de partage destiné aux apprenants et aux anciens diplômés. Les articles sont organisés par thématiques et soumis à une validation avant leur publication afin de proposer des contenus utiles, structurés et faciles à retrouver.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-100">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+      <div><a href="#accueil" class="inline-flex items-center gap-3 rounded-lg"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500 text-sm font-extrabold text-white">BL</span><span class="text-base font-extrabold">Blog des Lauréats</span></a><p class="mt-4 max-w-sm text-sm leading-6 text-slate-400">Partager les expériences, transmettre les connaissances et accompagner les nouvelles générations.</p></div>
+      <div><h2 class="text-sm font-bold text-white">Navigation</h2><ul class="mt-4 space-y-3 text-sm text-slate-400"><li><a class="hover:text-white" href="#accueil">Accueil</a></li><li><a class="hover:text-white" href="#articles">Articles</a></li><li><a class="hover:text-white" href="#apropos">À propos du projet</a></li></ul></div>
+      <div><h2 class="text-sm font-bold text-white">Projet</h2><p class="mt-4 text-sm leading-6 text-slate-400">Un projet de partage et de valorisation des parcours des lauréats de Solicode Tanger.</p><a href="/login" class="mt-4 inline-flex text-sm font-semibold text-indigo-300 hover:text-white">Espace Lauréat <span class="ml-1" aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="border-t border-slate-800"><div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-slate-500 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8"><p>© <span id="current-year"></span> Blog des Lauréats. Tous droits réservés.</p><p>Maquette de démonstration — contenu fictif à titre illustratif.</p></div></div>
+  </footer>
+
+  <!-- MODALE DE LECTURE RAPIDE -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/60 p-4 backdrop-blur-sm" role="presentation" aria-hidden="true">
+    <div class="mx-auto my-6 max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl sm:my-12" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div id="modal-cover" class="relative flex min-h-40 items-end p-6 sm:min-h-48 sm:p-8">
+        <div class="absolute -right-6 -top-16 h-48 w-48 rounded-full border-[24px] border-white/10"></div>
+        <div class="relative flex w-full items-start justify-between gap-4">
+          <div><span id="modal-category" class="inline-flex rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800"></span><h2 id="modal-title" class="mt-4 max-w-xl text-2xl font-extrabold leading-tight text-white sm:text-3xl"></h2></div>
+          <button id="close-modal-icon" type="button" class="focus-ring flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30" aria-label="Fermer la fenêtre"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+        </div>
+      </div>
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-slate-500"><span id="modal-author"></span><span id="modal-date"></span><span id="modal-reading-time"></span></div>
+        <p id="modal-excerpt" class="mt-6 text-base font-semibold leading-7 text-slate-800"></p>
+        <div id="modal-content" class="mt-4 space-y-4 text-sm leading-7 text-slate-600"></div>
+        <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between"><span class="text-xs text-slate-500">Article de démonstration</span><button id="close-modal-button" type="button" class="focus-ring rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Fermer la lecture</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Données fictives utilisées pour prévisualiser les interactions de la maquette.
+    const categories = [
+      'Tous',
+      'Conseils Carrière',
+      'Tutoriels Laravel',
+      'Insertion Professionnelle',
+      'Architecture & Bonnes Pratiques'
+    ];
+
+    const articles = [
+      { id: 1, category: 'Conseils Carrière', title: 'Réussir son premier entretien technique', excerpt: 'Les étapes pour se préparer, présenter ses projets et aborder sereinement les questions techniques.', author: 'Sara El Amrani', initials: 'SA', authorColor: 'bg-emerald-600', date: '12 décembre 2026', readingTime: 6, mark: '01', coverClass: 'bg-gradient-to-br from-emerald-600 to-teal-800', content: 'Un entretien technique ne consiste pas seulement à réciter des définitions. Il permet aussi d’expliquer sa démarche, de présenter les projets réalisés et de montrer comment on résout un problème.\n\nAvant l’entretien, relisez les projets de votre portfolio, entraînez-vous à expliquer vos choix et préparez quelques questions sur l’équipe et les missions. Pendant l’échange, prenez le temps de comprendre la consigne et verbalisez votre raisonnement.' },
+      { id: 2, category: 'Tutoriels Laravel', title: 'Organiser son application Laravel avec les bonnes pratiques', excerpt: 'Une introduction à la séparation des responsabilités entre routes, contrôleurs, modèles et services.', author: 'Amine Berrada', initials: 'AB', authorColor: 'bg-amber-600', date: '10 décembre 2026', readingTime: 8, mark: '02', coverClass: 'bg-gradient-to-br from-amber-500 to-orange-700', content: 'Une application Laravel devient plus facile à maintenir lorsque chaque partie possède une responsabilité claire. Les routes définissent les points d’entrée, les contrôleurs coordonnent les requêtes et les modèles représentent les données.\n\nLorsque la logique métier devient importante, une classe de service peut aider à la réutiliser et à garder les contrôleurs plus lisibles. Commencez simplement et ajoutez des abstractions seulement lorsqu’elles apportent une vraie valeur.' },
+      { id: 3, category: 'Insertion Professionnelle', title: 'Préparer sa recherche de stage étape par étape', excerpt: 'Comment organiser ses candidatures, adapter son CV et assurer le suivi de ses contacts.', author: 'Mehdi Alaoui', initials: 'MA', authorColor: 'bg-violet-600', date: '08 décembre 2026', readingTime: 5, mark: '03', coverClass: 'bg-gradient-to-br from-violet-600 to-fuchsia-800', content: 'La recherche de stage est un petit projet qui demande de l’organisation. Préparez un CV clair, sélectionnez les entreprises qui correspondent à vos objectifs et adaptez votre message de candidature.\n\nGardez une trace des candidatures envoyées, des réponses reçues et des relances à effectuer. Après chaque échange, notez les questions posées afin de mieux préparer les prochaines étapes.' },
+      { id: 4, category: 'Architecture & Bonnes Pratiques', title: 'Pourquoi structurer son code dès le début ?', excerpt: 'Comprendre comment une organisation simple du projet facilite les évolutions et le travail en équipe.', author: 'Sara El Amrani', initials: 'SA', authorColor: 'bg-emerald-600', date: '05 décembre 2026', readingTime: 7, mark: '04', coverClass: 'bg-gradient-to-br from-sky-600 to-blue-800', content: 'Structurer son code ne signifie pas créer beaucoup de dossiers ou appliquer tous les modèles d’architecture connus. Il s’agit surtout de rendre le projet compréhensible pour soi-même et pour les autres développeurs.\n\nUtilisez des noms explicites, séparez les responsabilités et documentez les décisions qui ne sont pas évidentes. Une structure adaptée au besoin actuel peut évoluer avec le projet.' },
+      { id: 5, category: 'Conseils Carrière', title: 'Présenter ses projets GitHub pendant un entretien', excerpt: 'Choisir les bons dépôts et expliquer le problème, les choix techniques et les apprentissages.', author: 'Yassine Fassi', initials: 'YF', authorColor: 'bg-blue-600', date: '02 décembre 2026', readingTime: 4, mark: '05', coverClass: 'bg-gradient-to-br from-blue-600 to-indigo-800', content: 'Choisissez deux ou trois projets que vous connaissez bien. Pour chacun, expliquez le besoin auquel il répond, les technologies utilisées, votre contribution et les difficultés rencontrées.\n\nUn dépôt facile à comprendre contient un README utile, des instructions d’installation et des captures d’écran lorsque cela aide à présenter le résultat.' },
+      { id: 6, category: 'Tutoriels Laravel', title: 'Comprendre les relations Eloquent', excerpt: 'Un aperçu des relations one-to-one, one-to-many et many-to-many avec des exemples métier.', author: 'Omar Tazi', initials: 'OT', authorColor: 'bg-orange-600', date: '28 novembre 2026', readingTime: 9, mark: '06', coverClass: 'bg-gradient-to-br from-orange-500 to-amber-700', content: 'Eloquent permet de représenter les relations entre les modèles de manière expressive. Une relation hasOne décrit un élément associé, hasMany représente plusieurs éléments et belongsToMany permet de gérer une relation plusieurs-à-plusieurs.\n\nAvant d’écrire la relation, identifiez les clés étrangères et la structure réelle des tables. Vérifiez ensuite le résultat avec quelques données de test.' },
+      { id: 7, category: 'Insertion Professionnelle', title: 'Les premiers jours en entreprise : trouver ses repères', excerpt: 'Quelques conseils pour comprendre les habitudes de l’équipe, poser des questions et progresser.', author: 'Nadia Karim', initials: 'NK', authorColor: 'bg-pink-600', date: '25 novembre 2026', readingTime: 5, mark: '07', coverClass: 'bg-gradient-to-br from-fuchsia-600 to-purple-800', content: 'Au début d’une expérience professionnelle, prenez le temps de comprendre les outils, les méthodes de communication et les attentes de votre équipe. Notez les informations importantes et demandez des précisions lorsque le besoin est flou.\n\nUn point régulier avec votre tuteur peut vous aider à vérifier vos priorités et à identifier les compétences à renforcer.' },
+      { id: 8, category: 'Architecture & Bonnes Pratiques', title: 'Git en équipe : garder un historique lisible', excerpt: 'Des habitudes simples pour nommer ses branches, rédiger ses commits et partager son travail.', author: 'Amine Berrada', initials: 'AB', authorColor: 'bg-amber-600', date: '21 novembre 2026', readingTime: 6, mark: '08', coverClass: 'bg-gradient-to-br from-cyan-600 to-sky-800', content: 'Un historique Git lisible facilite la collaboration et le diagnostic des problèmes. Créez une branche pour une tâche cohérente, faites des commits qui décrivent une seule évolution et synchronisez régulièrement votre travail.\n\nAvant une fusion, relisez les changements et vérifiez que les tests passent. En cas de conflit, comprenez les modifications avant de choisir ce qui doit être conservé.' },
+      { id: 9, category: 'Conseils Carrière', title: 'Construire un CV junior orienté projets', excerpt: 'Mettre en avant ses compétences, ses projets de formation et ses contributions personnelles.', author: 'Mehdi Alaoui', initials: 'MA', authorColor: 'bg-violet-600', date: '18 novembre 2026', readingTime: 4, mark: '09', coverClass: 'bg-gradient-to-br from-teal-600 to-emerald-800', content: 'Un CV junior peut valoriser les projets réalisés pendant la formation, les travaux personnels et les expériences pertinentes. Décrivez ce que vous avez développé, les technologies utilisées et votre rôle exact.\n\nPrivilégiez les informations utiles pour le poste visé et relisez le document pour vérifier sa clarté et sa cohérence.' },
+      { id: 10, category: 'Tutoriels Laravel', title: 'Créer une API REST claire avec Laravel', excerpt: 'Organiser les routes API, valider les entrées et renvoyer des réponses JSON cohérentes.', author: 'Omar Tazi', initials: 'OT', authorColor: 'bg-orange-600', date: '15 novembre 2026', readingTime: 7, mark: '10', coverClass: 'bg-gradient-to-br from-yellow-500 to-amber-700', content: 'Une API REST expose des ressources avec des routes et des méthodes HTTP cohérentes. Dans Laravel, regroupez les routes API, validez les données reçues et utilisez des codes de statut adaptés.\n\nDocumentez les paramètres et les formats de réponse afin de faciliter l’intégration par une application cliente.' }
+    ];
+
+    const state = { activeCategory: 'Tous', searchQuery: '', currentPage: 1, perPage: 9, selectedArticle: null, lastFocusedElement: null };
+    const elements = {
+      filterBar: document.getElementById('category-filters'),
+      articleGrid: document.getElementById('article-grid'),
+      emptyState: document.getElementById('empty-state'),
+      pagination: document.getElementById('pagination'),
+      resultCount: document.getElementById('result-count'),
+      desktopSearch: document.getElementById('desktop-search'),
+      mobileSearch: document.getElementById('mobile-search'),
+      modal: document.getElementById('article-modal'),
+      modalDialog: document.querySelector('#article-modal [role="dialog"]'),
+      modalCover: document.getElementById('modal-cover')
+    };
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[character]);
+    }
+
+    function getFilteredArticles() {
+      const query = state.searchQuery.trim().toLocaleLowerCase('fr');
+      return articles.filter((article) => {
+        const categoryMatch = state.activeCategory === 'Tous' || article.category === state.activeCategory;
+        const searchableText = [article.title, article.excerpt, article.author, article.category].join(' ').toLocaleLowerCase('fr');
+        return categoryMatch && (!query || searchableText.includes(query));
+      });
+    }
+
+    function renderFilters() {
+      elements.filterBar.innerHTML = categories.map((category) => {
+        const active = state.activeCategory === category;
+        const style = active
+          ? 'bg-indigo-600 text-white shadow-sm'
+          : 'border border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700';
+        return `<button type="button" data-category="${escapeHtml(category)}" aria-pressed="${active}" class="focus-ring shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold transition ${style}">${escapeHtml(category)}</button>`;
+      }).join('');
+    }
+
+    function renderCards() {
+      const filtered = getFilteredArticles();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
+      state.currentPage = Math.min(state.currentPage, totalPages);
+      const start = (state.currentPage - 1) * state.perPage;
+      const visible = filtered.slice(start, start + state.perPage);
+
+      elements.resultCount.textContent = `${filtered.length} article${filtered.length > 1 ? 's' : ''} trouvé${filtered.length > 1 ? 's' : ''}`;
+      elements.emptyState.classList.toggle('hidden', filtered.length !== 0);
+      elements.articleGrid.classList.toggle('hidden', filtered.length === 0);
+
+      elements.articleGrid.innerHTML = visible.map((article) => `
+        <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+          <button type="button" data-article-id="${article.id}" class="focus-ring flex h-full flex-col text-left">
+            <div class="relative flex h-36 items-end overflow-hidden p-5 ${article.coverClass}">
+              <div class="absolute -right-5 -top-12 h-36 w-36 rounded-full border-[20px] border-white/10"></div>
+              <div class="absolute right-8 top-7 h-16 w-16 rotate-12 rounded-2xl border border-white/20 bg-white/10"></div>
+              <span class="relative inline-flex rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-700">${escapeHtml(article.category)}</span>
+              <span class="absolute bottom-5 right-5 text-4xl font-black text-white/30">${escapeHtml(article.mark)}</span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-center gap-2 text-xs font-medium text-slate-500"><span>${escapeHtml(article.date)}</span><span aria-hidden="true">·</span><span>${article.readingTime} min de lecture</span></div>
+              <h3 class="mt-3 text-lg font-bold leading-snug text-slate-900 transition group-hover:text-indigo-700">${escapeHtml(article.title)}</h3>
+              <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">${escapeHtml(article.excerpt)}</p>
+              <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                <span class="inline-flex items-center gap-2.5"><span class="flex h-9 w-9 items-center justify-center rounded-full text-xs font-extrabold text-white ${article.authorColor}">${escapeHtml(article.initials)}</span><span><span class="block text-xs font-bold text-slate-800">${escapeHtml(article.author)}</span><span class="block text-[11px] text-slate-500">Lauréat(e)</span></span></span>
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600">Lire <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </button>
+        </article>
+      `).join('');
+
+      renderPagination(totalPages, filtered.length);
+    }
+
+    function renderPagination(totalPages, resultTotal) {
+      if (resultTotal <= state.perPage) {
+        elements.pagination.classList.add('hidden');
+        elements.pagination.innerHTML = '';
+        return;
+      }
+
+      elements.pagination.classList.remove('hidden');
+      const pageButtons = Array.from({ length: totalPages }, (_, index) => {
+        const page = index + 1;
+        const active = page === state.currentPage;
+        const style = active ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50';
+        return `<button type="button" data-page="${page}" aria-current="${active ? 'page' : 'false'}" class="focus-ring min-w-10 rounded-lg border px-3 py-2 text-sm font-semibold ${style}">${page}</button>`;
+      }).join('');
+
+      elements.pagination.innerHTML = `
+        <button type="button" data-page-action="previous" ${state.currentPage === 1 ? 'disabled' : ''} class="focus-ring rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">Précédent</button>
+        ${pageButtons}
+        <button type="button" data-page-action="next" ${state.currentPage === totalPages ? 'disabled' : ''} class="focus-ring rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">Suivant</button>
+      `;
+    }
+
+    function refreshView() {
+      renderFilters();
+      renderCards();
+    }
+
+    function resetFilters() {
+      state.activeCategory = 'Tous';
+      state.searchQuery = '';
+      state.currentPage = 1;
+      elements.desktopSearch.value = '';
+      elements.mobileSearch.value = '';
+      refreshView();
+    }
+
+    function openArticle(articleId, trigger) {
+      const article = articles.find((item) => item.id === Number(articleId));
+      if (!article) return;
+      state.selectedArticle = article;
+      state.lastFocusedElement = trigger || document.activeElement;
+
+      elements.modalCover.className = `relative flex min-h-40 items-end p-6 sm:min-h-48 sm:p-8 ${article.coverClass}`;
+      document.getElementById('modal-category').textContent = article.category;
+      document.getElementById('modal-title').textContent = article.title;
+      document.getElementById('modal-author').textContent = article.author;
+      document.getElementById('modal-date').textContent = article.date;
+      document.getElementById('modal-reading-time').textContent = `${article.readingTime} min de lecture`;
+      document.getElementById('modal-excerpt').textContent = article.excerpt;
+      document.getElementById('modal-content').innerHTML = article.content.split(/\n\n/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('');
+
+      elements.modal.classList.remove('hidden');
+      elements.modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      document.getElementById('close-modal-icon').focus();
+    }
+
+    function closeArticle() {
+      if (elements.modal.classList.contains('hidden')) return;
+      elements.modal.classList.add('hidden');
+      elements.modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      state.selectedArticle = null;
+      if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === 'function') state.lastFocusedElement.focus();
+    }
+
+    // Menu mobile : ouverture/fermeture avec JavaScript natif.
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileNavigation = document.getElementById('mobile-navigation');
+    const menuOpenIcon = document.getElementById('menu-open-icon');
+    const menuCloseIcon = document.getElementById('menu-close-icon');
+
+    function setMobileMenu(open) {
+      mobileNavigation.classList.toggle('hidden', !open);
+      mobileMenuButton.setAttribute('aria-expanded', String(open));
+      menuOpenIcon.classList.toggle('hidden', open);
+      menuCloseIcon.classList.toggle('hidden', !open);
+    }
+
+    mobileMenuButton.addEventListener('click', () => {
+      const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+      setMobileMenu(!isOpen);
+    });
+
+    document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    // Recherche synchronisée entre les versions ordinateur et mobile.
+    function updateSearch(value, source) {
+      state.searchQuery = value;
+      state.currentPage = 1;
+      const otherInput = source === elements.desktopSearch ? elements.mobileSearch : elements.desktopSearch;
+      otherInput.value = value;
+      renderCards();
+    }
+    elements.desktopSearch.addEventListener('input', (event) => updateSearch(event.target.value, elements.desktopSearch));
+    elements.mobileSearch.addEventListener('input', (event) => updateSearch(event.target.value, elements.mobileSearch));
+
+    // Délégation d'événements pour les filtres, cartes et commandes de pagination.
+    elements.filterBar.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-category]');
+      if (!button) return;
+      state.activeCategory = button.dataset.category;
+      state.currentPage = 1;
+      refreshView();
+    });
+
+    elements.articleGrid.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-article-id]');
+      if (button) openArticle(button.dataset.articleId, button);
+    });
+
+    elements.pagination.addEventListener('click', (event) => {
+      const pageButton = event.target.closest('button[data-page]');
+      const actionButton = event.target.closest('button[data-page-action]');
+      const totalPages = Math.max(1, Math.ceil(getFilteredArticles().length / state.perPage));
+      if (pageButton) state.currentPage = Number(pageButton.dataset.page);
+      if (actionButton?.dataset.pageAction === 'previous' && state.currentPage > 1) state.currentPage -= 1;
+      if (actionButton?.dataset.pageAction === 'next' && state.currentPage < totalPages) state.currentPage += 1;
+      renderCards();
+    });
+
+    document.getElementById('reset-filters').addEventListener('click', resetFilters);
+    document.getElementById('close-modal-icon').addEventListener('click', closeArticle);
+    document.getElementById('close-modal-button').addEventListener('click', closeArticle);
+    elements.modal.addEventListener('click', (event) => {
+      if (event.target === elements.modal) closeArticle();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeArticle();
+        setMobileMenu(false);
+      }
+    });
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    refreshView();
+  </script>
+</body>
+</html>
